@@ -2,7 +2,34 @@ import shutil
 import types
 from pathlib import Path
 
+import pytest
+
 import profiles
+
+
+@pytest.mark.parametrize(
+    "data",
+    ["priest.mid_s2_2pc=1", "priest.mid_s2_4pc=1", "spec_talents=maddening_tentacles:1"],
+)
+def test_validate_ptr_talent_batch_rejects_stale_data(data):
+    with pytest.raises(ValueError, match="Regenerate the talent batches"):
+        profiles.validate_ptr_talent_batch(data, "builds/talents_0.simc")
+
+
+def test_validate_ptr_talent_batch_accepts_current_data():
+    profiles.validate_ptr_talent_batch(
+        "spec_talents=void_apparitions:1\n", "builds/talents_0.simc"
+    )
+
+
+def test_validate_ptr_talent_batches_checks_every_file(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    builds = tmp_path / "talents" / "builds"
+    builds.mkdir(parents=True)
+    (builds / "current.simc").write_text("spec_talents=void_apparitions:1")
+    (builds / "stale.simc").write_text("priest.mid_s2_4pc=1")
+    with pytest.raises(ValueError, match="stale.simc"):
+        profiles.validate_ptr_talent_batches()
 
 
 def test_generate_combination_name():

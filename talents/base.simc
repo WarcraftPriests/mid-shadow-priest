@@ -8,12 +8,6 @@ spec_talents=shadow_word_madness:1/psychic_link:1/misery:1/tentacle_slam:1/menta
 
 ${apl}
 
-# TODO: remove this
-set_bonus=midnight_season_1_2pc=0/midnight_season_1_4pc=0
-
-priest.mid_s2_2pc=1
-priest.mid_s2_4pc=1
-
 head=${gear.head},gem_id=${gems.meta},enchant=${enchants.head}
 neck=${gear.neck},gem_id=${gems.peridot}/${gems.garnet}
 shoulders=${gear.shoulders}
@@ -30,4 +24,3 @@ trinket1=${gear.trinket1}
 trinket2=${gear.trinket2}
 main_hand=${gear.main_hand},enchant=${enchants.main_hand}
 ${gear.off_hand}
-

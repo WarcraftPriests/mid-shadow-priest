@@ -255,6 +255,23 @@ def get_sim_files(sim_dir):
         return config["sims"][sim_dir]["files"]
 
 
+def validate_ptr_talent_batch(data, filename):
+    """Reject talent batches generated for the previous PTR talent tree."""
+    if re.search(r"\b(?:priest\.mid_s2_[24]pc|maddening_tentacles)\b", data):
+        raise ValueError(
+            f"{filename} contains season 2 talent or set data. "
+            "Regenerate the talent batches for the season 3 PTR before simulating them."
+        )
+
+
+def validate_ptr_talent_batches():
+    """Validate all batches before clearing previously generated profiles."""
+    for filename in get_sim_files("talents"):
+        path = os.path.join("talents", "builds", filename)
+        with open(path, "r", encoding="utf8") as batch:
+            validate_ptr_talent_batch(batch.read(), path)
+
+
 def build_profiles(talent_string, apl_string):
     """build combination list e.g. pw_sa_1"""
     fight_styles = ["pw", "lm", "hm"]
@@ -281,6 +298,8 @@ def build_profiles(talent_string, apl_string):
         with open(f"{args.dir}{full_sim_file}", "r", encoding="utf8") as contents:
             data = contents.read()
             contents.close()
+        if args.ptr and args.dir[:-1] == "talents":
+            validate_ptr_talent_batch(data, full_sim_file)
         if args.dungeons:
             combinations = utils.get_dungeon_combos()
         if talent_string:
@@ -413,6 +432,9 @@ if __name__ == "__main__":
         with open("internal/apl.simc", "r", encoding="utf8") as file:
             APL = file.read()
             file.close()
+
+    if args.ptr and args.dir[:-1] == "talents":
+        validate_ptr_talent_batches()
 
     mode = "dungeons" if args.dungeons else "composite"
     # Clear mode-scoped directories for this run

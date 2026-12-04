@@ -20,6 +20,19 @@ Contributions are always welcome, this project uses `ruff` for linting. You can 
 ## How to Run
 All scripts are run built with python3, but should be able to be run with python2 (results may vary).
 
+### Season 3 PTR
+Use `--ptr` when generating profiles and a SimulationCraft build with the 12.2
+PTR Shadow changes. The default and no-cantrip gear use the season 3 tier set
+at provisional season 2 item levels; other gear, trinkets, raid weights, and
+dungeon settings remain season 2 or earlier and are not season 3 recommendations.
+The custom `--apl` action list is also intended for the PTR.
+
+Regenerate the Talent Tree Manager batches in `talents/builds/` for the PTR
+talent tree using `talents/base.simc` before running talent sims. Existing
+season 2 batches contain removed talents and set overrides and are rejected
+when generating PTR profiles. The batch generator clears `talents/builds/`;
+preserve any files there that you need before regenerating.
+
 ### Prepare your environment
 1. Run `pip install -r requirements.txt` in order for the scripts to work.
 2. Edit and confirm config in `config.yml`, this controls how profiles are built, sims are ran, and aggregated. See the [wiki](https://github.com/WarcraftPriests/df-shadow-priest/wiki/Config-File) for more information.
