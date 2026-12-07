@@ -1,0 +1,20 @@
+# Verified against PTR client 12.2.0.71269 and local SimC trait data.
+# This adjusts known stale fields; it does not certify the full tree graph.
+entry_updates:
+  - id: 103796
+    before: {name: Maddening Tentacles, spellId: 1279353}
+    after: {name: Swarm of Tentacles, spellId: 1324102}
+  - id: 117300
+    before: {name: Halo, spellId: 120644}
+    after: {name: Halo, spellId: 1322819}
+choice_updates:
+  - node: 94677
+    original_entry: 117280
+    new_entry:
+      id: 141193
+      definitionId: 145865
+      maxRanks: 1
+      type: passive
+      name: Consistent Form
+      spellId: 1324064
+      index: 200

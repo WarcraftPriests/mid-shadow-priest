@@ -1,7 +1,6 @@
-# talents Results
-- [Composite](results/Results_Composite.md)
-- [Single](results/Results_Single.md)
-- [2T](results/Results_2T.md)
-- [8T](results/Results_8T.md)
-- [3T](results/Results_3T.md)
-- [Dungeons-Slice](results/Results_Dungeons-Slice.md)
+# Talent results
+
+The staged talent suite writes reviewable results in its run directory and
+automatically publishes confirmed charts to `results/`. Use `--talent-no-publish`
+to review before publishing with [`publish_reports.py`](publish_reports.py). See the
+[talent instructions](INSTRUCTIONS.md) for the full workflow.

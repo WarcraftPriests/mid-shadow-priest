@@ -4,45 +4,45 @@ builds:
     gearSetup: default
     talents:
       composite:
-        name: AR_SP_SW_VF_nzoth_yogg_3078143631544303_IN_AM_ME
-        string: CIQAAAAAAAAAAAAAAAAAAAAAAMMDDAAAAAAAAAAAAmZxMmZbmxMz2MGzw2MzYmZGbIzYxMNAzAMzmZ0sZAIjxCAmZAjZmZMbMz2yAMDGA
+        name: "AR_SP_RP_VF_AR_77a2260992194399_Nzoth_Yogg_ME_IN_CF_Apex1"
+        string: "CIQAAAAAAAAAAAAAAAAAAAAAAMMziBAAAAAAAAAAAAzsYmhtZmxMbzMmZYbmZMzMjNkZsYmGgBwstZGNbGAyYsAwMzwwYmZGzGzssMAzgHA"
       dungeons:
-        name: AR_SP_SW_VF_nzoth_yogg_1_Mis_AM_ME
-        string: CIQAAAAAAAAAAAAAAAAAAAAAAMMDzAAAAAAAAAAAAwMLmxMbzMmZWmxYG2mZGzMzYDZGLmpBYGgZ2MDzmBgMGLAYGgxMzMmNmZbZAmBDA
+        name: "AR_SP_RP_VF_AR_512658e92614402f_Nzoth_ME_Mis_PF_Apex4"
+        string: "CIQAAAAAAAAAAAAAAAAAAAAAAMYWmHAAAAAAAAAAAAAmlZmhtZGzMLzMMDbzMjZmZshMjFz0AMDwssZGNLGAyYsAgZYwYmZGzyYmltBYGMA"
       single:
-        name: AR_SP_SW_VF_nzoth_yogg_3078143631544303_IN_AM_ME
-        string: CIQAAAAAAAAAAAAAAAAAAAAAAMMDDAAAAAAAAAAAAmZxMmZbmxMz2MGzw2MzYmZGbIzYxMNAzAMzmZ0sZAIjxCAmZAjZmZMbMz2yAMDGA
+        name: "AR_SP_RP_VF_AR_b2e6034472aaeba9_Nzoth_Yshaarj_DR_IN_CF_Apex0"
+        string: "CIQAAAAAAAAAAAAAAAAAAAAAAMDzyMAAAAAAAAAAAAMzsNmhtZGmZbmxMDbzMjZmZshMjFz0AMAmtNzoZxAQGjFAmZGGGzMzYWGzssMAzAA"
       2t:
-        name: AR_SP_SW_VF_nzoth_yogg_3078143631544303_IN_AM_ME
-        string: CIQAAAAAAAAAAAAAAAAAAAAAAMMDDAAAAAAAAAAAAmZxMmZbmxMz2MGzw2MzYmZGbIzYxMNAzAMzmZ0sZAIjxCAmZAjZmZMbMz2yAMDGA
+        name: "AR_SP_RP_VF_AR_77a2260992194399_Nzoth_Yogg_ME_IN_CF_Apex1"
+        string: "CIQAAAAAAAAAAAAAAAAAAAAAAMMziBAAAAAAAAAAAAzsYmhtZmxMbzMmZYbmZMzMjNkZsYmGgBwstZGNbGAyYsAwMzwwYmZGzGzssMAzgHA"
       3t:
-        name: AR_SP_SW_VF_nzoth_yogg_cthun_4133674978758639_IN_AM_ME
-        string: CIQAAAAAAAAAAAAAAAAAAAAAAMMDPAAAAAAAAAAAAghZxMmZbmxMz2MGzw2MzYmZGbIzYxMNAzAMzmZ0sZAIjxCAmZMYMzMjZjZ2WGgZwA
+        name: "AR_SP_RP_VF_AR_77a2260992194399_Nzoth_Yogg_ME_IN_CF_Apex1"
+        string: "CIQAAAAAAAAAAAAAAAAAAAAAAMMziBAAAAAAAAAAAAzsYmhtZmxMbzMmZYbmZMzMjNkZsYmGgBwstZGNbGAyYsAwMzwwYmZGzGzssMAzgHA"
       8t:
-        name: AR_SP_SW_VF_nzoth_yogg_2_IN_AM_ME
-        string: CIQAAAAAAAAAAAAAAAAAAAAAAMMjZAAAAAAAAAAAAgZxMmZbmxMz2MzYG2mZGzMzYDZGLmpBYGgZ2MDzmBgMGLAAGZMzMjZbMz2yAMTMA
+        name: "AR_SP_SW_VF_nzoth_yogg_2_IN_AM_ME"
+        string: "CIQAAAAAAAAAAAAAAAAAAAAAAMMjZAAAAAAAAAAAAgZxMmZbmxMz2MzYG2mZGzMzYDZGLmpBYGgZ2MDzmBgMGLAAGZMzMjZbMz2yAMTMA"
   voidweaver:
     gearSetup: default
     name: Voidweaver
     talents:
       composite:
-        name: VW_DH_VF_nzoth_yogg_3078143832775679_IN_AM_ME
-        string: CIQAAAAAAAAAAAAAAAAAAAAAAMMDDAAAAAAAAAAAAegZxMzMbzMmZ2mZGzw2MzYmZGbIzYxMNAzMzAABY2mtlgZjBAGMmZmxsxMYmBzgB
+        name: "VW_DH_VF_nzoth_yogg_3007776148970495_IN_AM_ME"
+        string: "CIQAAAAAAAAAAAAAAAAAAAAAAMMj5BAAAAAAAAAAAAgZxMzMbzMMz2MzYG2mZGzMzYDZGLmpBYmZGAIAz2stEMbMAwMMmZmxsNmBzMYGMA"
       dungeons:
-        name: VW_DH_VF_nzoth_yogg_3078143832775679_Mis_AM_ME
-        string: CIQAAAAAAAAAAAAAAAAAAAAAAMMDDAAAAAAAAAAAAegZxMzMbzMmZWmZGzw2MzYmZGbIzYxMNAzMzAABY2mtlgZjBAGMmZmxsxMYmBzgB
+        name: "VW_DH_VF_VW_f0ec7cda3108733d_Nzoth_ME_Mis_Apex4"
+        string: "CIQAAAAAAAAAAAAAAAAAAAAAAMYMzAAAAAAAAAAAAYMLzMDbzMMzyMzYG2mZGzMzYDZGLmpBYmZGAIAzystEMbMAwDMMmZmxsMmBzMYGMA"
       single:
-        name: VW_DH_VF_nzoth_yogg_3078143832775679_IN_AM_ME
-        string: CIQAAAAAAAAAAAAAAAAAAAAAAMMDDAAAAAAAAAAAAegZxMzMbzMmZ2mZGzw2MzYmZGbIzYxMNAzMzAABY2mtlgZjBAGMmZmxsxMYmBzgB
+        name: "VW_DH_VF_VW_26ff8622ee43eaa7_Nzoth_DR_IN_Apex4"
+        string: "CIQAAAAAAAAAAAAAAAAAAAAAAMYYAAAAAAAAAAAAwMbzDMDbzMjZ2mZMzw2MzYmZGbIzYxMNAmZGAIAzystFMbMAzMeAMmZmxsxMYmBzgB"
       2t:
-        name: VW_DH_VF_nzoth_yogg_3007776148970495_IN_AM_ME
-        string: CIQAAAAAAAAAAAAAAAAAAAAAAMMj5BAAAAAAAAAAAAgZxMzMbzMMz2MzYG2mZGzMzYDZGLmpBYmZGAIAz2stEMbMAwMMmZmxsNmBzMYGMA
+        name: "VW_DH_VF_nzoth_yogg_3007776148970495_IN_AM_ME"
+        string: "CIQAAAAAAAAAAAAAAAAAAAAAAMMj5BAAAAAAAAAAAAgZxMzMbzMMz2MzYG2mZGzMzYDZGLmpBYmZGAIAz2stEMbMAwMMmZmxsNmBzMYGMA"
       3t:
-        name: VW_DH_VF_nzoth_yogg_3007776148970495_IN_AM_ME
-        string: CIQAAAAAAAAAAAAAAAAAAAAAAMMj5BAAAAAAAAAAAAgZxMzMbzMMz2MzYG2mZGzMzYDZGLmpBYmZGAIAz2stEMbMAwMMmZmxsNmBzMYGMA
+        name: "VW_DH_VF_nzoth_yogg_3007776148970495_IN_AM_ME"
+        string: "CIQAAAAAAAAAAAAAAAAAAAAAAMMj5BAAAAAAAAAAAAgZxMzMbzMMz2MzYG2mZGzMzYDZGLmpBYmZGAIAz2stEMbMAwMMmZmxsNmBzMYGMA"
       8t:
-        name: VW_DH_VF_yshaarj_nzoth_yogg_2_IN_AM_ME
-        string: CIQAAAAAAAAAAAAAAAAAAAAAAMjZMAAAAAAAAAAAAYMLzMGbzMmZ2mZGzw2MzYmZGbIzYxMNAzMzAABY2mtFwsxAAjMmZmxsNmBzMYmYA
+        name: "VW_DH_VF_yshaarj_nzoth_yogg_2_IN_AM_ME"
+        string: "CIQAAAAAAAAAAAAAAAAAAAAAAMjZMAAAAAAAAAAAAYMLzMGbzMmZ2mZGzw2MzYmZGbIzYxMNAzMzAABY2mtFwsxAAjMmZmxsNmBzMYmYA"
 hero:
   AR:
     AR_EC_RP: "halo:1/perfected_form:1/power_surge:1/manifested_power:1/focused_outburst:1/incessant_screams:1/energy_conservation:1/empowered_surges:1/word_of_supremacy:1/energy_compression:1/resonant_energy:1/energy_cycle:1/realized_potential:1/divine_halo:1"

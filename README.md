@@ -26,19 +26,33 @@ PTR Shadow changes. The default and no-cantrip gear use the season 3 tier set
 at provisional season 2 item levels; other gear, trinkets, raid weights, and
 dungeon settings remain season 2 or earlier and are not season 3 recommendations.
 The custom `--apl` action list is also intended for the PTR.
+It is based on Raidbots report
+[jX8qKH6a72fFrCAbzPodez](https://mimiron.raidbots.com/simbot/report/jX8qKH6a72fFrCAbzPodez);
+its behavior should be revalidated when the PTR changes.
 
-Regenerate the Talent Tree Manager batches in `talents/builds/` for the PTR
-talent tree using `talents/base.simc` before running talent sims. Existing
-season 2 batches contain removed talents and set overrides and are rejected
-when generating PTR profiles. The batch generator clears `talents/builds/`;
-preserve any files there that you need before regenerating.
+The talent suite generates its own builds; Talent Tree Manager batches are no
+longer used by `suite.py --talents`.
 
 ### Prepare your environment
 1. Run `pip install -r requirements.txt` in order for the scripts to work.
 2. Edit and confirm config in `config.yml`, this controls how profiles are built, sims are ran, and aggregated. See the [wiki](https://github.com/WarcraftPriests/df-shadow-priest/wiki/Config-File) for more information.
 
 ### Full Suite
-To run every folder of sims for composite and dungeons, you can simply run `python suite.py`. This will go through each and every sim folder and sim for each type based on `config.yml` for each sim. By default this currently excludes `apl`, `talents`, and `talents-top` (can be altered by passing a list to `--exclude`). This script keeps track of state via `internal/suite.csv` to know which sims it has run already for that suite run. This means if you start the suite and then stop/restart it later it will pick up where it left off. To start a new, clean run you just pash the `--fresh` argument. When using this command there is no reason to run the other two scripts below unless you are looking to do one off sims. 
+Run `python suite.py` for the regular composite and dungeon sims. The talent
+suite runs separately with `--talents`; `apl` is excluded by default. Regular
+suite progress is tracked in `internal/suite.csv` so it can resume. Use
+`--fresh` to restart the regular suite.
+
+`python suite.py --talents --reference-simc PATH` runs the live staged talent
+search and confirmation. Add `--ptr` for PTR, `--talent-plan` to preview jobs,
+or `--fresh` to start a new run without deleting old results. Set `SIMC_PATH`
+or put `simc` on PATH to omit `--reference-simc`. A local reference matching
+the selected talent tree is required even for Raidbots. Current gear and APL
+are PTR-oriented: configure and validate live-compatible inputs before a live
+run. Confirmed charts are automatically published to `talents/results/`;
+use `--talent-no-publish` to review first. Recommendations are not applied
+to `config.yml` automatically. See
+[talent instructions](talents/INSTRUCTIONS.md) for resuming and reviewing.
 
 ### Create profiles
 1. Run `python profiles.py dir/ [--ptr, --dungeons, --talents [x, y]]` for the directory you want to sim. Current talent options are indicated by the config keys under: `builds`. If you don't specify `talents` and that sim uses it based on config, all combinations will be automatically generated.

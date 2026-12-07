@@ -7,31 +7,6 @@ import pytest
 import profiles
 
 
-@pytest.mark.parametrize(
-    "data",
-    ["priest.mid_s2_2pc=1", "priest.mid_s2_4pc=1", "spec_talents=maddening_tentacles:1"],
-)
-def test_validate_ptr_talent_batch_rejects_stale_data(data):
-    with pytest.raises(ValueError, match="Regenerate the talent batches"):
-        profiles.validate_ptr_talent_batch(data, "builds/talents_0.simc")
-
-
-def test_validate_ptr_talent_batch_accepts_current_data():
-    profiles.validate_ptr_talent_batch(
-        "spec_talents=void_apparitions:1\n", "builds/talents_0.simc"
-    )
-
-
-def test_validate_ptr_talent_batches_checks_every_file(tmp_path, monkeypatch):
-    monkeypatch.chdir(tmp_path)
-    builds = tmp_path / "talents" / "builds"
-    builds.mkdir(parents=True)
-    (builds / "current.simc").write_text("spec_talents=void_apparitions:1")
-    (builds / "stale.simc").write_text("priest.mid_s2_4pc=1")
-    with pytest.raises(ValueError, match="stale.simc"):
-        profiles.validate_ptr_talent_batches()
-
-
 def test_generate_combination_name():
     name = profiles.generate_combination_name(
         ["mastery", "versatility", "mastery", "crit"]
@@ -184,40 +159,6 @@ def test_build_stats_files(tmp_path, monkeypatch):
     assert "profileset." in text
 
 
-def test_create_talent_builds_and_replace_talents(tmp_path, monkeypatch):
-    # protect repo-level internal/talents.yml from accidental overwrite
-    repo_root = Path(__file__).resolve().parents[2]
-    repo_talents = repo_root / "internal" / "talents.yml"
-    backup_path = None
-    if repo_talents.exists():
-        backup_path = tmp_path / "talents.yml.bak"
-        shutil.copy(repo_talents, backup_path)
-    try:
-        # write a small internal/talents.yml inside tmp cwd
-        monkeypatch.chdir(tmp_path)
-        ty = Path("internal") / "talents.yml"
-        ty.parent.mkdir(parents=True, exist_ok=True)
-        ty.write_text("builds:\n  mybuild: '1/2/3'\ngenerated:\n  g1: '4/5/6'\n")
-        profiles.config = {
-            "forceHeroTalents": True,
-            "hero": {"mybuild": {"mybuild": "HT"}},
-        }
-        out = profiles.create_talent_builds()
-        assert 'profileset."mybuild"' in out
-    finally:
-        # restore any repo-level talents.yml that existed
-        if backup_path and backup_path.exists():
-            repo_talents.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy(backup_path, repo_talents)
-        else:
-            # if the test somehow created a repo-level file, remove it
-            if repo_talents.exists():
-                try:
-                    repo_talents.unlink()
-                except OSError:
-                    pass
-
-
 def test_replace_gear_variants(tmp_path, monkeypatch):
     # configure args and config for gearOverride and builds
     profiles.args = types.SimpleNamespace(dir=str(tmp_path) + "/")
@@ -253,7 +194,7 @@ def test_build_profiles_basic(tmp_path, monkeypatch):
     (d / "output" / "composite").mkdir(parents=True)
     # create sim file
     sim_file = d / "base.simc"
-    sim_file.write_text("LINE1\n${apl}\n${builds}\n")
+    sim_file.write_text("LINE1\n${apl}\n")
 
     # create internal/overrides.simc inside tmp cwd (protect repo file)
     repo_root = Path(__file__).resolve().parents[2]
@@ -305,9 +246,6 @@ def test_build_profiles_basic(tmp_path, monkeypatch):
         "eightTargetWeights": {},
         "councilTargets": 3,
     }
-
-    # avoid create_talent_builds complexity
-    monkeypatch.setattr(profiles, "create_talent_builds", lambda: "")
 
     profiles.build_profiles(None, "APLVAL")
 
@@ -404,7 +342,7 @@ def test_build_profiles_skips_when_all_weights_zero(tmp_path, monkeypatch):
     profiles.args = types.SimpleNamespace(dir=str(d) + "/", dungeons=False, ptr=False)
     (d / "profiles" / "composite").mkdir(parents=True)
     (d / "output" / "composite").mkdir(parents=True)
-    (d / "base.simc").write_text("L1\n${apl}\n${builds}\n")
+    (d / "base.simc").write_text("L1\n${apl}\n")
     # protect repo-level overrides.simc while creating test file
     repo_root = Path(__file__).resolve().parents[2]
     repo_over = repo_root / "internal" / "overrides.simc"
@@ -450,8 +388,6 @@ def test_build_profiles_skips_when_all_weights_zero(tmp_path, monkeypatch):
 
     # find_weights returns empty -> all weights zero -> no files written
     monkeypatch.setattr(profiles, "find_weights", lambda _={}: {})
-    # avoid create_talent_builds reading files
-    monkeypatch.setattr(profiles, "create_talent_builds", lambda: "")
     profiles.build_profiles(None, "APL")
     # profiles/composite dir should be empty (no files written due to zero weights)
     assert not any((d / "profiles" / "composite").iterdir())
@@ -482,15 +418,10 @@ def test_replace_talents_replaces_all_placeholders():
     assert "${talents}" not in out
 
 
-def test_get_sim_files_talents(tmp_path, monkeypatch):
-    # create talents/builds dir and files inside tmp cwd
-    monkeypatch.chdir(tmp_path)
-    tb = Path("talents") / "builds"
-    tb.mkdir(parents=True, exist_ok=True)
-    f = tb / "a.simc"
-    f.write_text("x")
-    lst = profiles.get_sim_files("talents")
-    assert "a.simc" in lst
+@pytest.mark.parametrize("directory", ["talents", "talents-top"])
+def test_get_sim_files_rejects_legacy_talent_workflow(directory):
+    with pytest.raises(ValueError, match="suite.py --talents"):
+        profiles.get_sim_files(directory)
 
 
 def test_build_profiles_with_talents(tmp_path, monkeypatch):
@@ -499,7 +430,7 @@ def test_build_profiles_with_talents(tmp_path, monkeypatch):
     profiles.args = types.SimpleNamespace(dir=str(d) + "/", dungeons=False, ptr=True)
     (d / "profiles" / "composite" / "t1").mkdir(parents=True)
     (d / "output" / "composite" / "t1").mkdir(parents=True)
-    (d / "base.simc").write_text("HEADER\n${apl}\n${builds}\n${talents}\n")
+    (d / "base.simc").write_text("HEADER\n${apl}\n${talents}\n")
     # protect repo-level overrides.simc while creating test file
     repo_root = Path(__file__).resolve().parents[2]
     repo_over = repo_root / "internal" / "overrides.simc"
@@ -520,11 +451,6 @@ def test_build_profiles_with_talents(tmp_path, monkeypatch):
                     repo_over.unlink()
                 except OSError:
                     pass
-    # provide a minimal talents.yml so create_talent_builds can run
-    ty = Path("internal") / "talents.yml"
-    ty.parent.mkdir(parents=True, exist_ok=True)
-    ty.write_text("builds:\n  x: '1'\ngenerated:\n  gx: '2'\n")
-
     # setup builds with various talent variants
     profiles.config = {
         "sims": {

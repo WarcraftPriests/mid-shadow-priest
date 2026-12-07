@@ -1,0 +1,8 @@
+# Fast patch-day check: pair with talents\quick-search.yml (2,000 builds, one screening job per scenario).
+batch_size: 2000
+stages:
+  - name: screen
+    iterations: 5000
+    promote: 200
+  - name: final
+    iterations: 10000

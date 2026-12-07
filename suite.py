@@ -3,8 +3,11 @@
 import argparse
 import csv
 import os
+import shutil
 import subprocess
 import sys
+from datetime import datetime, timezone
+from pathlib import Path
 
 import yaml
 
@@ -68,13 +71,61 @@ def run_suite(sim_dir, sim_type, output_file, sim, args):
         print(f"Running sim suite for {sim} - {sim_type}")
         call_process(generate_args(sim_dir, sim_type, "sim.py", args))
         update_state(sim_dir, sim_type, output_file, "sim")
-        if sim == "talents" and args.talents:
-            arguments = ["python", "top.py"]
-            if args.ptr:
-                arguments.append("--ptr")
-            subprocess.check_call(
-                arguments, stdout=sys.stdout, stderr=subprocess.STDOUT
+
+def run_talent_suite(args, parser):
+    """Run the staged search and confirmation without touching legacy suite state."""
+    if args.dungeons or args.composite or args.trinkets or args.local or args.auto_download or args.exclude is not None:
+        parser.error("--talents runs the complete Raidbots panel; --exclude, fight filters, --local and --auto_download are unsupported")
+    reference = args.reference_simc or os.environ.get("SIMC_PATH") or shutil.which("simc")
+    if not reference:
+        parser.error("--talents requires --reference-simc PATH, SIMC_PATH, or simc on PATH")
+    reference = Path(reference).resolve()
+    if not reference.is_file():
+        parser.error(f"Reference SimC not found: {reference}")
+    realm = "ptr" if args.ptr else "live"
+    if args.talent_run_dir:
+        run_dir = Path(args.talent_run_dir)
+        if args.fresh and run_dir.exists():
+            parser.error("--fresh with --talent-run-dir requires a path that does not exist")
+    elif args.fresh:
+        run_dir = Path("talents") / "runs" / f"suite-{realm}-{datetime.now(timezone.utc):%Y%m%d-%H%M%S-%f}"
+    else:
+        run_dir = Path("talents") / "runs" / f"suite-{realm}"
+    command = [
+        sys.executable, "-u", "talents/staged.py", "--run-dir", str(run_dir),
+        "--search", f"talents/search{'-live' if not args.ptr else ''}.yml",
+        "--stages", "talents/panel-raidbots-stages.yml", "--apl", "--raidbots",
+        "--reference-simc", str(reference), "--confirm",
+    ]
+    if args.ptr:
+        command.extend(["--ptr", "--overlay", "talents/ptr-overlay.yml"])
+    if args.talent_accept_code_changes:
+        command.append("--accept-code-changes")
+    if not args.talent_plan:
+        command.append("--execute")
+    print(f"Talent suite directory: {run_dir}", flush=True)
+    call_process(command)
+    if not args.talent_plan:
+        confirmation = run_dir.with_name(run_dir.name + "-confirm")
+        if not args.talent_no_publish:
+            call_process([
+                sys.executable, "-u", "talents/publish_reports.py", "--source-run", str(run_dir),
+                "--confirmation", str(confirmation), "--reference-simc", str(reference), "--publish",
+            ])
+        else:
+            print(
+                f"Chart publication skipped. Publish after review: {sys.executable} talents/publish_reports.py "
+                f"--source-run \"{run_dir}\" --confirmation \"{confirmation}\" "
+                f"--reference-simc \"{reference}\" --publish",
+                flush=True,
             )
+        print(
+            f"Review confirmed recommendations in {confirmation / 'recommended-builds.yml'}.\n"
+            f"Review charts in {confirmation / 'charts'}.\n"
+            f"Preview config changes: {sys.executable} talents/apply_builds.py --run-dir \"{run_dir}\" "
+            f"--confirmation \"{confirmation}\" --reference-simc \"{reference}\"",
+            flush=True,
+        )
 
 
 def main():
@@ -86,7 +137,7 @@ def main():
         "--exclude",
         help="Exclude certain sim folders from the suite run",
         choices=config["sims"].keys(),
-        default=["apl", "talents", "talents-top"],
+        default=None,
         nargs="+",
         required=False,
     )
@@ -121,7 +172,20 @@ def main():
     parser.add_argument(
         "--talents", help="only run talent folders", action="store_true"
     )
+    parser.add_argument("--reference-simc", help="SimC executable for staged talent metadata and class checks")
+    parser.add_argument("--talent-run-dir", help="Talent run directory (reuse to resume)")
+    parser.add_argument("--talent-plan", help="Plan talent jobs without submitting", action="store_true")
+    parser.add_argument("--talent-no-publish", help="Do not automatically publish confirmed talent charts", action="store_true")
+    parser.add_argument("--talent-accept-code-changes", help="Resume after reviewing staged pipeline changes", action="store_true")
     args = parser.parse_args()
+
+    if args.talents:
+        run_talent_suite(args, parser)
+        return
+    if args.reference_simc or args.talent_run_dir or args.talent_plan or args.talent_no_publish or args.talent_accept_code_changes:
+        parser.error("Talent-specific options require --talents")
+    if args.exclude is None:
+        args.exclude = ["apl", "talents", "talents-top"]
 
     if args.fresh or not os.path.exists(output_file):
         with open(output_file, "w", encoding="utf8") as file:
@@ -129,10 +193,9 @@ def main():
             file.close()
 
     for sim in config["sims"]:
-        if args.talents:
-            if sim not in ["talents", "talents-top"]:
-                continue
-        elif args.trinkets:
+        if sim in ("talents", "talents-top"):
+            continue
+        if args.trinkets:
             if sim not in ["trinkets", "trinket-combos"]:
                 continue
         elif sim in args.exclude:

@@ -220,56 +220,10 @@ def lookup_hero_talents(name):
         return config["hero"][hero_talent_type][hero_key]
 
 
-def create_talent_builds():
-    """creates profiles from talents.yml"""
-    profiles = ""
-    with open("internal/talents.yml", "r", encoding="utf8") as talent_file:
-        talent_builds = yaml.load(talent_file, Loader=yaml.FullLoader)
-        talent_file.close()
-    for build in talent_builds["builds"]:
-        talent_name = build
-        talent_string = talent_builds["builds"][build]
-        if config["forceHeroTalents"] is True:
-            hero_string = lookup_hero_talents(build)
-            profiles = (
-                profiles + f'profileset."{talent_name}"+=hero_talents={hero_string}\n'
-            )
-        profiles = profiles + f'profileset."{talent_name}"+=talents={talent_string}\n'
-    for build in talent_builds["generated"]:
-        talent_name = build
-        talent_string = talent_builds["generated"][build]
-        if config["forceHeroTalents"] is True:
-            hero_string = lookup_hero_talents(build)
-            profiles = (
-                profiles + f'profileset."{talent_name}"+=hero_talents={hero_string}\n'
-            )
-        profiles = profiles + f'profileset."{talent_name}"+=talents={talent_string}\n'
-    return profiles
-
-
 def get_sim_files(sim_dir):
-    # talents use generated files in the builds/ dir
-    if sim_dir == "talents":
-        return os.listdir("talents/builds/")
-    else:
-        return config["sims"][sim_dir]["files"]
-
-
-def validate_ptr_talent_batch(data, filename):
-    """Reject talent batches generated for the previous PTR talent tree."""
-    if re.search(r"\b(?:priest\.mid_s2_[24]pc|maddening_tentacles)\b", data):
-        raise ValueError(
-            f"{filename} contains season 2 talent or set data. "
-            "Regenerate the talent batches for the season 3 PTR before simulating them."
-        )
-
-
-def validate_ptr_talent_batches():
-    """Validate all batches before clearing previously generated profiles."""
-    for filename in get_sim_files("talents"):
-        path = os.path.join("talents", "builds", filename)
-        with open(path, "r", encoding="utf8") as batch:
-            validate_ptr_talent_batch(batch.read(), path)
+    if sim_dir in ("talents", "talents-top"):
+        raise ValueError("Use suite.py --talents for the staged talent suite")
+    return config["sims"][sim_dir]["files"]
 
 
 def build_profiles(talent_string, apl_string):
@@ -291,15 +245,10 @@ def build_profiles(talent_string, apl_string):
     sim_files = get_sim_files(args.dir[:-1])
 
     for sim_file in sim_files:
-        full_sim_file = ""
-        if args.dir[:-1] == "talents":
-            full_sim_file += "builds/"
-        full_sim_file += sim_file
+        full_sim_file = sim_file
         with open(f"{args.dir}{full_sim_file}", "r", encoding="utf8") as contents:
             data = contents.read()
             contents.close()
-        if args.ptr and args.dir[:-1] == "talents":
-            validate_ptr_talent_batch(data, full_sim_file)
         if args.dungeons:
             combinations = utils.get_dungeon_combos()
         if talent_string:
@@ -322,8 +271,8 @@ def build_profiles(talent_string, apl_string):
         data = replace_gear(data, talent_string)
         # apl override
         data = data.replace("${apl}", apl_string)
-        # builds override
-        data = data.replace("${builds}", create_talent_builds())
+        if "${builds}" in data:
+            raise ValueError(f"{full_sim_file} uses the removed legacy talent builds placeholder")
 
         for profile in combinations:
             # Don't build the profile if it has no weight
@@ -433,8 +382,8 @@ if __name__ == "__main__":
             APL = file.read()
             file.close()
 
-    if args.ptr and args.dir[:-1] == "talents":
-        validate_ptr_talent_batches()
+    if args.dir.rstrip("/\\") in ("talents", "talents-top"):
+        parser.error("Use suite.py --talents for the staged talent suite")
 
     mode = "dungeons" if args.dungeons else "composite"
     # Clear mode-scoped directories for this run

@@ -1,0 +1,11 @@
+# Raidbots rejected 1,000 iterations; 5,000 has been tested successfully.
+batch_size: 2000
+stages:
+  - name: screen
+    iterations: 5000
+    promote: 3000
+  - name: refine
+    iterations: 10000
+    promote: 300
+  - name: final
+    iterations: 20000

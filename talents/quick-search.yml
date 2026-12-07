@@ -1,0 +1,58 @@
+budget: 2000
+seed: 42
+max_attempt_factor: 20
+exploration_percent: 10
+paired_spec_choices:
+- - minds_eye
+  - distorted_reality
+- - misery
+  - invoked_nightmare
+hero_subtrees:
+  AR:
+    subtree_id: 19
+    spec:
+      psychic_link: 1
+      shadowy_apparitions: 1
+      tentacle_slam: 1
+      surge_of_insanity: 1
+      voidform: 1
+      tormenting_whispers: 1
+      auspicious_spirits: 1
+      screams_of_the_void: 2
+      mental_decay: 1
+      shattered_psyche: 1
+      shadeburst: 1
+    exploration_relax:
+    - mental_decay
+    - shattered_psyche
+    - shadeburst
+    exploration_budget: 96
+    paired_hero_choices:
+    - - energy_compression
+      - sustained_potency
+    - - perfected_form
+      - consistent_form
+    hero: {}
+    dependencies: []
+  VW:
+    subtree_id: 18
+    spec:
+      psychic_link: 1
+      shadowy_apparitions: 1
+      tentacle_slam: 1
+      surge_of_insanity: 1
+      voidform: 1
+      tormenting_whispers: 1
+      auspicious_spirits: 1
+      screams_of_the_void: 2
+      haunting_shadows: 1
+      shadowy_insight: 1
+      shadeburst: 1
+    exploration_relax:
+    - shadowy_insight
+    - shadeburst
+    paired_hero_choices:
+    - - void_empowerment
+      - darkening_horizon
+    hero: {}
+    dependencies: []

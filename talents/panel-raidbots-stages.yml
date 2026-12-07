@@ -1,0 +1,14 @@
+# Panel screening: every build is screened on three representative scenarios
+# (single target, 8 targets, dungeon), then survivors get the full 20-scenario
+# scoring. On earlier real data this panel kept the top 1% of every context.
+batch_size: 2000
+stages:
+  - name: screen
+    iterations: 5000
+    scenarios: [pw_na_1, pw_na_8, slice]
+    promote: 2000
+  - name: refine
+    iterations: 10000
+    promote: 300
+  - name: final
+    iterations: 20000

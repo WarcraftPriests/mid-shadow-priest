@@ -569,10 +569,7 @@ def analyze(talents, directory, dungeons, weights, timestamp):
             base_dps = results.get("Base")
             if config["analyze"]["markdown"]:
                 build_markdown(combo, talent_string, results, weights, base_dps, True)
-            # always build talent csv for top.py
-            if config["analyze"]["csv"] and (
-                config["analyze"]["dungeonCharts"] or directory == "talents/"
-            ):
+            if config["analyze"]["csv"] and config["analyze"]["dungeonCharts"]:
                 build_csv(combo, talent_string, results, weights, base_dps, True)
             if (
                 config["analyze"]["json"]

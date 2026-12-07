@@ -1,0 +1,11 @@
+# Initial tuning values, not a statistical guarantee of the best build.
+batch_size: 2000
+stages:
+  - name: screen
+    iterations: 1000
+    promote: 3000
+  - name: refine
+    iterations: 5000
+    promote: 300
+  - name: final
+    iterations: 20000

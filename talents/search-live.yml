@@ -1,0 +1,59 @@
+# Live tree configuration; PTR-only seeds and Consistent Form are not available.
+budget: 30000
+seed: 42
+max_attempt_factor: 20
+excluded_spec_node_ranks:
+  - talent: 136992
+    ranks: [2, 3]
+exploration_percent: 10
+paired_spec_choices:
+  - [minds_eye, distorted_reality]
+  - [misery, invoked_nightmare]
+hero_subtrees:
+  AR:
+    subtree_id: 19
+    spec:
+      psychic_link: 1
+      shadowy_apparitions: 1
+      tentacle_slam: 1
+      surge_of_insanity: 1
+      voidform: 1
+      tormenting_whispers: 1
+      auspicious_spirits: 1
+      screams_of_the_void: 2
+      mental_decay: 1
+      shattered_psyche: 1
+      shadeburst: 1
+    exploration_relax: [mental_decay, shattered_psyche, shadeburst, tentacle_slam, screams_of_the_void]
+    exploration_budget: 1496
+    exploration_strata:
+      - name: tc_no_slam
+        budget: 512
+        spec: {tentacle_slam: 0, thought_harvester: 1, haunting_shadows: 1}
+    paired_hero_choices:
+      - [energy_compression, sustained_potency]
+    hero: {}
+    dependencies: []
+  VW:
+    subtree_id: 18
+    spec:
+      psychic_link: 1
+      shadowy_apparitions: 1
+      tentacle_slam: 1
+      surge_of_insanity: 1
+      voidform: 1
+      tormenting_whispers: 1
+      auspicious_spirits: 1
+      screams_of_the_void: 2
+      haunting_shadows: 1
+      shadowy_insight: 1
+      shadeburst: 1
+    exploration_relax: [shadowy_insight, shadeburst, tentacle_slam, screams_of_the_void]
+    exploration_strata:
+      - name: no_slam
+        budget: 256
+        spec: {tentacle_slam: 0}
+    paired_hero_choices:
+      - [void_empowerment, darkening_horizon]
+    hero: {}
+    dependencies: []

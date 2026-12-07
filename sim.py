@@ -150,6 +150,8 @@ def main():
     """main function, runs and parses sims"""
     parser = utils.generate_parser("Parses a list of reports from Raidbots.")
     args = parser.parse_args()
+    if args.dir.rstrip("/\\") in ("talents", "talents-top"):
+        parser.error("Use suite.py --talents for the staged talent suite")
 
     sys.path.insert(0, args.dir)
 

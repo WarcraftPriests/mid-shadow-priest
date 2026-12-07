@@ -10,7 +10,7 @@
   - `suite.py`: orchestration for end-to-end sim runs
   - `profiles.py`: profile generation
   - `sim.py`: simulation execution and aggregation
-  - `top.py`: selects top talent builds from generated result files
+  - `talents/staged.py`: runs the staged talent search and confirmation
 - Primary config:
   - `config.yml`
 
@@ -37,7 +37,7 @@
   1. `profiles.py`
   2. `sim.py`
   3. aggregation/analyze helpers in `internal/`
-  4. `top.py`/`suite.py`
+  4. `suite.py` and the staged talent pipeline
 - For route or dungeon behavior, verify naming consistency between producers and consumers of result files.
 
 ## Validation Commands

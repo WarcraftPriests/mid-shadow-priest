@@ -7,6 +7,7 @@ __pycache__/
 .idea/
 *.DS_Store
 internal/suite.csv
+talents/runs/
 .ruff_cache/
 
 # Created by .ignore support plugin (hsz.mobi)
