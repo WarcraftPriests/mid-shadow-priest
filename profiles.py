@@ -165,20 +165,17 @@ def build_simc_file(talent_string, profile_name, dungeons=False):
     return f"profiles/{mode}/{profile_name}.simc"
 
 
-def replace_talents(talent_string, data, talent_name):
+def replace_talents(talent_string, data):
     """Replaces the talents variable with the talent string given"""
-    hero_string = ""
-    if config["forceHeroTalents"] is True:
-        hero_string = f"\nhero_talents={lookup_hero_talents(talent_name)}"
     if re.search(r"^talents=", data, flags=re.MULTILINE):
         data = re.sub(
             r"^talents=.*$",
-            f"talents={talent_string}{hero_string}",
+            f"talents={talent_string}",
             data,
             flags=re.MULTILINE,
         )
     elif "${talents}" in data:
-        data = data.replace("${talents}", f"{talent_string}{hero_string}")
+        data = data.replace("${talents}", talent_string)
     return data
 
 
@@ -208,16 +205,6 @@ def replace_gear(data, talent_string):
     for enchant in config["enchants"]:
         data = data.replace(f"${{enchants.{enchant}}}", config["enchants"][enchant])
     return data
-
-
-def lookup_hero_talents(name):
-    hero_talent_type = name.split("_")[0]
-    if "_DA" in name:
-        hero_key = name.split("_DA")[0]
-        return config["hero"][hero_talent_type][hero_key]
-    if "_VF" in name:
-        hero_key = name.split("_VF")[0]
-        return config["hero"][hero_talent_type][hero_key]
 
 
 def get_sim_files(sim_dir):
@@ -256,15 +243,9 @@ def build_profiles(talent_string, apl_string):
                 talents_expr = config["builds"][talent_string]["talents"]["dungeons"][
                     "string"
                 ]
-                talents_name = config["builds"][talent_string]["talents"]["dungeons"][
-                    "name"
-                ]
             else:
                 talents_expr = config["builds"][talent_string]["talents"]["composite"][
                     "string"
-                ]
-                talents_name = config["builds"][talent_string]["talents"]["composite"][
-                    "name"
                 ]
         else:
             talents_expr = ""
@@ -319,44 +300,29 @@ def build_profiles(talent_string, apl_string):
                     new_talents = config["builds"][talent_string]["talents"]["single"][
                         "string"
                     ]
-                    new_talents_name = config["builds"][talent_string]["talents"][
-                        "single"
-                    ]["name"]
-                    sim_data = replace_talents(new_talents, sim_data, new_talents_name)
+                    sim_data = replace_talents(new_talents, sim_data)
                 elif target_count == 2:
                     new_talents = config["builds"][talent_string]["talents"]["2t"][
                         "string"
                     ]
-                    new_talents_name = config["builds"][talent_string]["talents"]["2t"][
-                        "name"
-                    ]
-                    sim_data = replace_talents(new_talents, sim_data, new_talents_name)
+                    sim_data = replace_talents(new_talents, sim_data)
                 elif target_count == 3:
                     new_talents = config["builds"][talent_string]["talents"]["3t"][
                         "string"
                     ]
-                    new_talents_name = config["builds"][talent_string]["talents"]["3t"][
-                        "name"
-                    ]
-                    sim_data = replace_talents(new_talents, sim_data, new_talents_name)
+                    sim_data = replace_talents(new_talents, sim_data)
                 elif target_count == 4:
                     new_talents = config["builds"][talent_string]["talents"]["4t"][
                         "string"
                     ]
-                    new_talents_name = config["builds"][talent_string]["talents"]["4t"][
-                        "name"
-                    ]
-                    sim_data = replace_talents(new_talents, sim_data, new_talents_name)
+                    sim_data = replace_talents(new_talents, sim_data)
                 elif target_count == 8:
                     new_talents = config["builds"][talent_string]["talents"]["8t"][
                         "string"
                     ]
-                    new_talents_name = config["builds"][talent_string]["talents"]["8t"][
-                        "name"
-                    ]
-                    sim_data = replace_talents(new_talents, sim_data, new_talents_name)
+                    sim_data = replace_talents(new_talents, sim_data)
                 else:
-                    sim_data = replace_talents(talents_expr, sim_data, talents_name)
+                    sim_data = replace_talents(talents_expr, sim_data)
 
             simc_file = build_simc_file(talent_string, profile_name, args.dungeons)
             with open(args.dir + simc_file, "w+", encoding="utf8") as o_file:

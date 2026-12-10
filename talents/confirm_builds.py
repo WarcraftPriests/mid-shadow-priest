@@ -281,6 +281,9 @@ def main():
         talent_stages.write_json(manifest, identity)
     talent_stages.write_json(run / "builds.json", builds)
     key = talent_stages.api_key()
+    report_revision = talent_data_check.revision_warnings(
+        talent_data_check.reference_revision(args.reference_simc.resolve(), source_manifest["ptr"])
+    )
     values = {}
     for scenario in jobs:
         profile = run / "jobs" / f"{scenario}.simc"
@@ -296,7 +299,8 @@ def main():
             talent_stages.remote_sim(config["raidbots"]["apiUrlBase"], key, config["simcBuild"],
                                      profile, result, iterations[scenario],
                                      int(config["raidbots"]["retryInterval"]))
-        talent_stages.verify_remote_revision(run, result, allow_drift=False)
+        revision = talent_stages.verify_remote_revision(run, result, allow_drift=False)
+        report_revision(revision)
         values[scenario] = talent_stages.parse_result(result, builds)
     weighted = {
         context: {identifier: sum(values[scenario][identifier] * weight

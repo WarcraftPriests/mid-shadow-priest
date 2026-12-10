@@ -1,15 +1,15 @@
 # slice - archon
 | Actor | DPS | Increase |
 |---|:---:|:---:|
-|Silvermoon_Parade|238696|1.41%|
-|Royal_Roast|238576|1.36%|
-|Fel_Kissed_Filet|238415|1.29%|
-|Loas_Gathering|238196|1.20%|
-|Arcano_Cutlets|238067|1.14%|
-|Blooming_Feast|237997|1.11%|
-|Flora_Frenzy|237919|1.08%|
-|Champions_Bento|237898|1.07%|
-|Warped_Wise_Wings|237711|0.99%|
-|Void_Kissed_Fish_Rolls|237534|0.92%|
-|Void_Touched_Augment_Rune|237099|0.73%|
-|Base|235373|0.00%|
+|Silvermoon_Parade|250021|1.45%|
+|Loas_Gathering|249897|1.40%|
+|Royal_Roast|249876|1.39%|
+|Fel_Kissed_Filet|249399|1.20%|
+|Arcano_Cutlets|249335|1.17%|
+|Champions_Bento|249300|1.16%|
+|Blooming_Feast|249281|1.15%|
+|Flora_Frenzy|249235|1.13%|
+|Void_Kissed_Fish_Rolls|249058|1.06%|
+|Warped_Wise_Wings|248967|1.02%|
+|Void_Touched_Augment_Rune|248182|0.71%|
+|Base|246443|0.00%|

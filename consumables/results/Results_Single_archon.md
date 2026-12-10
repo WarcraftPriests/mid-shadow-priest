@@ -1,15 +1,15 @@
 # Single - archon
 | Actor | DPS | Increase |
 |---|:---:|:---:|
-|Silvermoon_Parade|221490|1.44%|
-|Royal_Roast|221436|1.42%|
-|Loas_Gathering|221081|1.25%|
-|Champions_Bento|220947|1.19%|
-|Blooming_Feast|220860|1.15%|
-|Flora_Frenzy|220854|1.15%|
-|Arcano_Cutlets|220743|1.10%|
-|Warped_Wise_Wings|220594|1.03%|
-|Void_Kissed_Fish_Rolls|220448|0.96%|
-|Fel_Kissed_Filet|220411|0.95%|
-|Void_Touched_Augment_Rune|220002|0.76%|
-|Base|218344|0.00%|
+|Royal_Roast|256727|1.40%|
+|Silvermoon_Parade|256680|1.38%|
+|Loas_Gathering|256678|1.38%|
+|Champions_Bento|256517|1.32%|
+|Flora_Frenzy|256497|1.31%|
+|Blooming_Feast|256485|1.31%|
+|Warped_Wise_Wings|256210|1.20%|
+|Arcano_Cutlets|256008|1.12%|
+|Fel_Kissed_Filet|255902|1.07%|
+|Void_Kissed_Fish_Rolls|255745|1.01%|
+|Void_Touched_Augment_Rune|254856|0.66%|
+|Base|253181|0.00%|

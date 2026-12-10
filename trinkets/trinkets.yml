@@ -9,6 +9,16 @@ item_levels:
 dungeons:
   item_levels: "dungeons"
   trinkets:
+    # Returning Season 3 dungeon drops; item levels and effects need verification.
+    - id: 250257
+      name: "Eye_of_the_Drowning_Void"
+      item_levels: []
+    - id: 250223
+      name: "Soulcatchers_Charm"
+      item_levels: []
+    - id: 250258
+      name: "Vessel_of_Tortured_Souls"
+      item_levels: []
     - id: 250215
       name: "Freightrunners_Flask"
     - id: 250214
@@ -124,6 +134,25 @@ other:
 raid:
   item_levels: "raid"
   trinkets:
+    # Season 3 candidates are disabled until their effects and item levels are verified.
+    - id: 282513
+      name: "Sliver_of_Resonating_Echoes"
+      item_levels: []
+    - id: 282511
+      name: "Prototype_Pocket_Forge"
+      item_levels: []
+    - id: 282512
+      name: "Enigmatic_Constellation_Carver"
+      item_levels: []
+    - id: 282506
+      name: "Prism_of_the_Endless_Cosmos"
+      item_levels: []
+    - id: 282514
+      name: "Harbingers_Eclipsing_Onyx"
+      item_levels: []
+    - id: 282505
+      name: "Worldsong_Emitter"
+      item_levels: []
     - id: 270164
       name: "Gebbos_Bottomless_Bag"
     - id: 270161

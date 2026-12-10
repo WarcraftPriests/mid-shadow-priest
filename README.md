@@ -25,6 +25,16 @@ Use `--ptr` when generating profiles and a SimulationCraft build with the 12.2
 PTR Shadow changes. The default and no-cantrip gear use the season 3 tier set
 at provisional season 2 item levels; other gear, trinkets, raid weights, and
 dungeon settings remain season 2 or earlier and are not season 3 recommendations.
+Worldcore, Gearhold, and returning dungeon trinket candidates in
+`trinkets/trinkets.yml` have empty item-level lists and are excluded from
+generated profiles. The local PTR SimC build recognizes the new raid and lair
+IDs but does not fully model their effects. Verify each item's effect support
+in the selected SimC backend and actual PTR item levels before enabling the
+candidates, regenerating the trinket profiles, and updating the separate
+`trinket-combos` candidate list. Season 3 item levels and Fabled/legendary
+effects also require verification before updating the baseline.
+The Omnium Folio comparisons use the 12.1.7 trait IDs and include both new
+runes; SimC reports that some Folio behavior is not yet verified.
 The custom `--apl` action list is also intended for the PTR.
 It is based on Raidbots report
 [jX8qKH6a72fFrCAbzPodez](https://mimiron.raidbots.com/simbot/report/jX8qKH6a72fFrCAbzPodez);
@@ -45,13 +55,15 @@ suite progress is tracked in `internal/suite.csv` so it can resume. Use
 
 `python suite.py --talents --reference-simc PATH` runs the live staged talent
 search and confirmation. Add `--ptr` for PTR, `--talent-plan` to preview jobs,
-or `--fresh` to start a new run without deleting old results. Set `SIMC_PATH`
-or put `simc` on PATH to omit `--reference-simc`. A local reference matching
+or `--fresh` to start a new run without deleting old results. Set `SIMC_PATH`,
+set `reference_simc` in `local_secrets.py`, or put `simc` on PATH to omit
+`--reference-simc`. A local reference matching
 the selected talent tree is required even for Raidbots. Current gear and APL
 are PTR-oriented: configure and validate live-compatible inputs before a live
-run. Confirmed charts are automatically published to `talents/results/`;
-use `--talent-no-publish` to review first. Recommendations are not applied
-to `config.yml` automatically. See
+run. Confirmed charts are automatically published to `talents/results/`,
+then confirmed recommendations are applied to `config.yml`. Use
+`--talent-no-apply` to keep the current builds, or `--talent-no-publish` to
+review both charts and builds before changing either. See
 [talent instructions](talents/INSTRUCTIONS.md) for resuming and reviewing.
 
 ### Create profiles

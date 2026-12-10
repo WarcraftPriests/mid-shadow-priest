@@ -1,15 +1,15 @@
 # Composite - voidweaver
 | Actor | DPS | Increase |
 |---|:---:|:---:|
-|Royal_Roast|260941|1.40%|
-|Silvermoon_Parade|260907|1.39%|
-|Loas_Gathering|260407|1.19%|
-|Arcano_Cutlets|260252|1.13%|
-|Champions_Bento|260125|1.08%|
-|Flora_Frenzy|260093|1.07%|
-|Blooming_Feast|260075|1.06%|
-|Fel_Kissed_Filet|259987|1.03%|
-|Warped_Wise_Wings|259783|0.95%|
-|Void_Kissed_Fish_Rolls|259779|0.95%|
-|Void_Touched_Augment_Rune|259103|0.69%|
-|Base|257339|0.00%|
+|Silvermoon_Parade|280075|1.41%|
+|Royal_Roast|280024|1.39%|
+|Loas_Gathering|279752|1.29%|
+|Fel_Kissed_Filet|279533|1.21%|
+|Champions_Bento|279497|1.20%|
+|Flora_Frenzy|279496|1.20%|
+|Blooming_Feast|279492|1.20%|
+|Arcano_Cutlets|279279|1.12%|
+|Warped_Wise_Wings|279129|1.07%|
+|Void_Kissed_Fish_Rolls|278997|1.02%|
+|Void_Touched_Augment_Rune|278133|0.71%|
+|Base|276181|0.00%|

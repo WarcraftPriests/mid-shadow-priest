@@ -1,6 +1,7 @@
 import sys
 import subprocess
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -43,7 +44,7 @@ def test_talent_suite_execution_and_fresh_resume_path(tmp_path, monkeypatch, cap
     monkeypatch.setattr(sys, "argv", ["suite.py", "--talents", "--ptr", "--reference-simc", str(reference),
                                      "--talent-run-dir", str(run), "--fresh"])
     suite.main()
-    assert len(calls) == 2
+    assert len(calls) == 3
     assert "--execute" in calls[0]
     assert calls[0][calls[0].index("--run-dir") + 1] == str(run)
     assert calls[1] == [
@@ -51,7 +52,12 @@ def test_talent_suite_execution_and_fresh_resume_path(tmp_path, monkeypatch, cap
         "--confirmation", str(run.with_name(run.name + "-confirm")),
         "--reference-simc", str(reference.resolve()), "--publish",
     ]
-    assert "Preview config changes" in capsys.readouterr().out
+    assert calls[2] == [
+        sys.executable, "-u", "talents/apply_builds.py", "--run-dir", str(run),
+        "--confirmation", str(run.with_name(run.name + "-confirm")),
+        "--reference-simc", str(reference.resolve()), "--apply",
+    ]
+    assert "Confirmed recommendations" in capsys.readouterr().out
     run.mkdir(parents=True)
     with pytest.raises(SystemExit):
         suite.main()
@@ -69,7 +75,24 @@ def test_talent_suite_can_skip_publication(tmp_path, monkeypatch, capsys):
     suite.main()
     assert len(calls) == 1
     assert "--execute" in calls[0]
-    assert "Chart publication skipped" in capsys.readouterr().out
+    output = capsys.readouterr().out
+    assert "Chart publication skipped" in output
+    assert "Config update skipped" in output
+
+
+def test_talent_suite_can_publish_without_applying(tmp_path, monkeypatch, capsys):
+    reference = tmp_path / "simc.exe"
+    reference.write_bytes(b"simc")
+    monkeypatch.chdir(tmp_path)
+    calls = []
+    monkeypatch.setattr(suite, "call_process", calls.append)
+    monkeypatch.setattr(sys, "argv", [
+        "suite.py", "--talents", "--reference-simc", str(reference), "--talent-no-apply",
+    ])
+    suite.main()
+    assert len(calls) == 2
+    assert "--publish" in calls[1]
+    assert "Config update skipped" in capsys.readouterr().out
 
 
 def test_talent_suite_does_not_publish_after_failed_staging(tmp_path, monkeypatch):
@@ -101,8 +124,59 @@ def test_talent_suite_propagates_publication_failure(tmp_path, monkeypatch):
     assert len(calls) == 2
 
 
-def test_publication_option_requires_talent_suite(monkeypatch):
-    monkeypatch.setattr(sys, "argv", ["suite.py", "--talent-no-publish"])
+def test_talent_suite_propagates_apply_failure(tmp_path, monkeypatch):
+    reference = tmp_path / "simc.exe"
+    reference.write_bytes(b"simc")
+    calls = []
+    def fail_apply(command):
+        calls.append(command)
+        if len(calls) == 3:
+            raise subprocess.CalledProcessError(1, command)
+    monkeypatch.setattr(suite, "call_process", fail_apply)
+    monkeypatch.setattr(sys, "argv", ["suite.py", "--talents", "--reference-simc", str(reference)])
+    with pytest.raises(subprocess.CalledProcessError):
+        suite.main()
+    assert len(calls) == 3
+    assert "--publish" in calls[1] and "--apply" in calls[2]
+
+
+@pytest.mark.parametrize("option", ["--talent-no-publish", "--talent-no-apply"])
+def test_publication_option_requires_talent_suite(monkeypatch, option):
+    monkeypatch.setattr(sys, "argv", ["suite.py", option])
+    with pytest.raises(SystemExit):
+        suite.main()
+
+
+def test_reference_from_local_secrets_and_precedence(tmp_path, monkeypatch):
+    local = tmp_path / "local.exe"
+    env = tmp_path / "env.exe"
+    cli = tmp_path / "cli.exe"
+    for path in (local, env, cli):
+        path.write_bytes(b"simc")
+    monkeypatch.chdir(tmp_path)
+    calls = []
+    monkeypatch.setattr(suite, "call_process", calls.append)
+    monkeypatch.setattr(suite.importlib.util, "find_spec", lambda name: object())
+    monkeypatch.setattr(suite.importlib, "import_module", lambda name: SimpleNamespace(reference_simc=str(local)))
+    monkeypatch.delenv("SIMC_PATH", raising=False)
+    monkeypatch.setattr(sys, "argv", ["suite.py", "--talents", "--talent-plan"])
+    suite.main()
+    assert calls[-1][calls[-1].index("--reference-simc") + 1] == str(local)
+    monkeypatch.setenv("SIMC_PATH", str(env))
+    suite.main()
+    assert calls[-1][calls[-1].index("--reference-simc") + 1] == str(env)
+    monkeypatch.setattr(sys, "argv", ["suite.py", "--talents", "--talent-plan", "--reference-simc", str(cli)])
+    suite.main()
+    assert calls[-1][calls[-1].index("--reference-simc") + 1] == str(cli)
+
+
+@pytest.mark.parametrize("value", ["", "  ", 42])
+def test_invalid_local_reference_is_an_error(tmp_path, monkeypatch, value):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("SIMC_PATH", raising=False)
+    monkeypatch.setattr(suite.importlib.util, "find_spec", lambda name: object())
+    monkeypatch.setattr(suite.importlib, "import_module", lambda name: SimpleNamespace(reference_simc=value))
+    monkeypatch.setattr(sys, "argv", ["suite.py", "--talents", "--talent-plan"])
     with pytest.raises(SystemExit):
         suite.main()
 

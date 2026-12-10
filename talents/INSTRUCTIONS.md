@@ -11,8 +11,16 @@ From the repository root, run the full staged panel and confirmation:
 python suite.py --talents --ptr --reference-simc B:\simc\bin\x64\Release\simc.exe
 ```
 
-Omit `--ptr` for live. `SIMC_PATH` or a `simc` executable on PATH can supply
-the reference instead of `--reference-simc`. It must match the selected
+Omit `--ptr` for live. `SIMC_PATH`, a `reference_simc` string in the ignored
+`local_secrets.py`, or a `simc` executable on PATH can supply the reference
+instead of `--reference-simc`. For example:
+
+```python
+reference_simc = r"B:\simc\bin\x64\Release\simc.exe"
+```
+
+Precedence is the command-line option, `SIMC_PATH`, `local_secrets.py`, then
+PATH. The reference must match the selected
 realm's talent metadata. The suite uses the custom APL and Raidbots, and
 requires the complete raid and dungeon panel. The previous `--local`,
 `--auto_download`, `--dungeons`, `--composite`, `--trinkets`, and `--exclude`
@@ -32,10 +40,14 @@ an explicit run directory for starting or resuming; with `--fresh` it must not
 already exist. The confirmation directory is the run directory with `-confirm`
 appended. After successful confirmation, the suite automatically publishes
 verified charts to `talents/results/`, replacing the corresponding existing
-files for either realm. Use `--talent-no-publish` to review before publishing.
-`--talent-plan` never publishes. The suite prints a config preview command and
-never automatically changes `config.yml`. If publication fails, the suite
-fails; rerun the same command to resume and retry publication.
+files for either realm, then applies verified recommendations to `config.yml`.
+Use `--talent-no-apply` to publish without changing the config, or
+`--talent-no-publish` to skip both publication and config updates for review.
+`--talent-plan` does neither. If publication fails, the suite stops before
+applying. If application fails, charts may already be published; correct the
+error and resume the same run without `--fresh` using `--talent-run-dir PATH`.
+Once a config update succeeds, its changed fingerprint prevents resuming that
+run or publishing its charts again; start a fresh run for new results.
 If staged pipeline code changes while a run is stopped, review those changes
 and add `--talent-accept-code-changes` when resuming the same directory.
 
@@ -71,6 +83,12 @@ stops on mismatches. For Raidbots, the reference executable is a comparison
 point, not proof that Raidbots is running the same SimC revision. This check
 does not validate graph links, all game conditions, spell coefficients,
 or whether the snapshot and SimC agree on build legality.
+The runner probes the reference for an embedded Git revision and compares it
+with each distinct Raidbots revision after results arrive. It warns if they
+differ, or if the reference has no embedded revision; different revisions do
+not prove the reference is older or that talent data changed. A reference
+without Git metadata cannot be compared automatically. The comparison also
+runs on resumed jobs and in standalone confirmation.
 
 For Raidbots add `--stages talents\raidbots-stages.yml`. Raidbots rejected
 1,000 iterations and `target_error=0`; its tested stage configuration starts
@@ -169,11 +187,9 @@ hero for each existing `config.yml` context: Composite, Single, 2T, council,
 are **unconfirmed** rank-based candidates for review, not uncertainty-aware conclusions; the
 extra dungeon contexts remain visible in `context_rankings.csv` but the
 current config schema has only one `dungeons` slot.
-Names start with the legacy hero-choice prefix and retain the complete stable
-candidate ID, followed by selected idol and choice tags plus `ApexN`. The
-prefix supports the existing `forceHeroTalents` lookup, which intentionally overrides the imported
-hero talents with its configured template. The ID links the build to the
-catalog and reports.
+Names include a hero-choice prefix and the complete stable candidate ID,
+followed by selected idol and choice tags plus `ApexN`. The ID links the build
+to the catalog and reports. Profiles use the hero talents in each import string.
 
 Before applying recommendations, compare them and their runners-up with the
 current configured builds on a consistent revision:
@@ -197,7 +213,8 @@ The confirmation's `recommended-builds.yml` ranks both current builds and
 selected finalists using the confirmed results, independently by hero and
 context; winning current builds retain their configured names. These are
 still point-estimate rankings, not a significance test.
-The confirmation never updates `config.yml` automatically. Resume using the
+The standalone confirmation command never updates `config.yml` automatically.
+Resume using the
 same command after a connection failure. If revisions change, use a fresh run
 directory rather than mixing results.
 
@@ -207,8 +224,9 @@ the legacy `talents-top` data shape. Current-build labels include their baseline
 IDs to distinguish duplicate configured names. Chart percentage differences
 are relative to the overall chart leader, not the legacy Base actor. They are
 point estimates across the confirmation candidates, not significance tests.
-The suite publishes these charts automatically unless `--talent-no-publish`
-is set. Direct `staged.py` and `confirm_builds.py` runs do not publish them.
+The suite publishes these charts and then applies the recommendations unless
+disabled as described above. Direct `staged.py` and `confirm_builds.py` runs
+do not publish or apply them.
 For manual review or publication **before** applying config changes:
 
 ```powershell

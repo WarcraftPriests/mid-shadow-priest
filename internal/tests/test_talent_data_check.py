@@ -1,3 +1,7 @@
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
 import pytest
 
 from internal import talent_data_check
@@ -57,3 +61,47 @@ def test_verification_does_not_hide_query_failure(monkeypatch):
     monkeypatch.setattr(talent_data_check.subprocess, "run", lambda *args, **kwargs: Result())
     with pytest.raises(RuntimeError, match="query failed"):
         talent_data_check.verify_simc({}, "simc", True)
+
+
+@pytest.mark.parametrize("ptr", [False, True])
+@pytest.mark.parametrize("value, expected", [
+    ("ABCDEF123456", "abcdef123456"), (None, None), ("unknown", None),
+])
+def test_reference_revision_reads_embedded_metadata(monkeypatch, ptr, value, expected):
+    def run(command, **kwargs):
+        assert f"ptr={int(ptr)}" in command
+        path = Path(next(arg.removeprefix("json2=") for arg in command if arg.startswith("json2=")))
+        path.write_text(json.dumps({"git_revision": value}), encoding="utf8")
+        return SimpleNamespace(returncode=0, stderr="", stdout="")
+    monkeypatch.setattr(talent_data_check.subprocess, "run", run)
+    assert talent_data_check.reference_revision("simc", ptr) == expected
+
+
+def test_reference_revision_probe_failure_is_explicit(monkeypatch):
+    monkeypatch.setattr(
+        talent_data_check.subprocess, "run",
+        lambda *args, **kwargs: SimpleNamespace(returncode=1, stderr="probe error", stdout=""),
+    )
+    with pytest.raises(RuntimeError, match="probe error"):
+        talent_data_check.reference_revision("simc", True)
+
+
+def test_revision_warnings_compare_prefixes_and_report_each_mismatch_once(capsys):
+    report = talent_data_check.revision_warnings("abcdef123456")
+    report("abcdef1234567890")
+    assert capsys.readouterr().out == ""
+    report("123456789abcdef0")
+    report("123456789abcdef0")
+    output = capsys.readouterr().out
+    assert output.count("WARNING") == 1
+    assert "abcdef123456" in output and "123456789abcdef0" in output
+    assert "may be outdated" in output
+    report("unknown")
+    assert "Cannot compare" in capsys.readouterr().out
+
+
+def test_revision_warning_when_reference_has_no_revision(capsys):
+    report = talent_data_check.revision_warnings(None)
+    assert "does not report a Git revision" in capsys.readouterr().out
+    report("abcdef123456")
+    assert capsys.readouterr().out == ""

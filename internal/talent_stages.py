@@ -325,6 +325,7 @@ def verify_remote_revision(run_dir, output, allow_drift=False):
             )
     else:
         write_json(path, {"revision": revision})
+    return revision
 
 
 def export_talent_strings(

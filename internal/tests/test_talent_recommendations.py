@@ -4,7 +4,6 @@ import sys
 import pytest
 import yaml
 
-import profiles
 from internal import talent_recommendations, talent_stages
 from talents import apply_builds
 
@@ -39,7 +38,7 @@ def test_recommendations_choose_each_fight_and_hero_independently():
         talent_recommendations.recommend(candidates, {"Single": {}}, {}, config)
 
 
-def test_build_name_contains_choices_idols_apex_and_stable_id(monkeypatch):
+def test_build_name_contains_choices_idols_apex_and_stable_id():
     candidate = {
         "id": "AR_abcdef", "hero_group": "AR",
         "spec": [[103674, 1], [103781, 1], [103817, 1], [115671, 1], [136811, 1],
@@ -51,8 +50,6 @@ def test_build_name_contains_choices_idols_apex_and_stable_id(monkeypatch):
     )
     changed = {**candidate, "spec": candidate["spec"][:-1] + [[115448, 1]]}
     assert talent_recommendations.build_name(changed) == talent_recommendations.build_name(candidate)
-    monkeypatch.setattr(profiles, "config", {"hero": {"AR": {"AR_SP_SW": "hero-template"}}})
-    assert profiles.lookup_hero_talents(talent_recommendations.build_name(candidate)) == "hero-template"
     assert talent_recommendations.build_name({"id": "legacy"}) == "legacy"
 
 

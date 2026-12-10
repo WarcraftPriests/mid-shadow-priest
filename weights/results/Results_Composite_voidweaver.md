@@ -1,4 +1,4 @@
 # Composite - voidweaver
 | Actor | DPS | Int | Haste | Crit | Mastery | Vers | DPS Weight |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-|Base|262714|1.00|0.64|0.72|0.61|0.63|0.01|
+|Base|281966|1.00|0.76|0.71|0.67|0.63|0.01|

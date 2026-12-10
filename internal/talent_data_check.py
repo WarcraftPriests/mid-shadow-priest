@@ -1,6 +1,10 @@
 """Compare snapshot talent metadata with a local SimC executable."""
 
+import json
+import re
 import subprocess
+import tempfile
+from pathlib import Path
 
 
 class TalentDataMismatch(ValueError):
@@ -101,3 +105,52 @@ def verify_simc(snapshot, executable, ptr):
             "use --allow-unverified-talent-data to acknowledge the risk:\n"
             + "\n".join(differences)
         )
+
+
+def reference_revision(executable, ptr):
+    """Read the embedded revision, if the executable was built with Git metadata."""
+    with tempfile.TemporaryDirectory(prefix="talent-revision-check-") as directory:
+        report = Path(directory) / "probe.json"
+        command = [
+            str(executable), f"ptr={int(ptr)}", "priest=revision_probe", "spec=shadow",
+            "iterations=1", "max_time=1", "threads=1", f"json2={report}",
+        ]
+        result = subprocess.run(command, capture_output=True, text=True, check=False)
+        if result.returncode:
+            raise RuntimeError(f"SimC revision probe failed: {result.stderr or result.stdout}")
+        data = json.loads(report.read_text(encoding="utf8"))
+    revision = data.get("git_revision")
+    if not isinstance(revision, str) or not re.fullmatch(r"[0-9a-fA-F]{7,40}", revision):
+        return None
+    return revision.lower()
+
+
+def revision_warnings(reference):
+    """Return a per-run reporter that warns once per distinct Raidbots revision."""
+    seen = set()
+    if reference is None:
+        print(
+            "WARNING: Reference SimC does not report a Git revision; its version cannot be "
+            "compared with Raidbots. Talent metadata checks still run.",
+            flush=True,
+        )
+
+    def report(remote):
+        if remote in seen:
+            return
+        seen.add(remote)
+        if reference is None:
+            return
+        if not isinstance(remote, str) or not re.fullmatch(r"[0-9a-fA-F]{7,40}", remote):
+            print(f"WARNING: Cannot compare Raidbots SimC revision {remote!r} with the reference.", flush=True)
+            return
+        remote = remote.lower()
+        if not (reference.startswith(remote) or remote.startswith(reference)):
+            print(
+                f"WARNING: Reference SimC revision {reference} differs from Raidbots {remote}. "
+                "The local reference may be outdated or from another branch; its talent and "
+                "import-string checks may not match Raidbots. Review and update it if needed.",
+                flush=True,
+            )
+
+    return report

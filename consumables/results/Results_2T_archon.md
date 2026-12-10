@@ -1,15 +1,15 @@
 # 2T - archon
 | Actor | DPS | Increase |
 |---|:---:|:---:|
-|Royal_Roast|371099|1.40%|
-|Silvermoon_Parade|371083|1.39%|
-|Loas_Gathering|370374|1.20%|
-|Blooming_Feast|370046|1.11%|
-|Champions_Bento|370008|1.10%|
-|Arcano_Cutlets|369889|1.07%|
-|Flora_Frenzy|369850|1.06%|
-|Warped_Wise_Wings|369533|0.97%|
-|Fel_Kissed_Filet|369441|0.94%|
-|Void_Kissed_Fish_Rolls|369314|0.91%|
-|Void_Touched_Augment_Rune|368524|0.69%|
-|Base|365984|0.00%|
+|Royal_Roast|381235|1.41%|
+|Loas_Gathering|381196|1.40%|
+|Silvermoon_Parade|381076|1.37%|
+|Flora_Frenzy|380814|1.30%|
+|Blooming_Feast|380699|1.27%|
+|Champions_Bento|380618|1.25%|
+|Fel_Kissed_Filet|380430|1.20%|
+|Arcano_Cutlets|380219|1.14%|
+|Warped_Wise_Wings|380168|1.13%|
+|Void_Kissed_Fish_Rolls|379706|1.01%|
+|Void_Touched_Augment_Rune|378673|0.73%|
+|Base|375927|0.00%|

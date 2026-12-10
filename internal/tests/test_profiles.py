@@ -49,25 +49,11 @@ def test_build_simc_file():
     )
 
 
-def test_replace_talents_with_hero(monkeypatch):
-    profiles.config = {"forceHeroTalents": True}
-
-    def fake_lookup(name):
-        return "heroABC"
-
-    monkeypatch.setattr(profiles, "lookup_hero_talents", fake_lookup)
-
+def test_replace_talents_uses_import_without_hero_override():
     data = "spec=shadow\ntalents=old\nother=1"
-    out = profiles.replace_talents("newtal", data, "any_DA")
+    out = profiles.replace_talents("newtal", data)
     assert "talents=newtal" in out
-    assert "hero_talents=heroABC" in out
-
-
-def test_lookup_hero_talents_variants():
-    # config layout expected by lookup_hero_talents
-    profiles.config = {"hero": {"foo": {"foo": "HT1"}, "bar": {"bar": "HT2"}}}
-    assert profiles.lookup_hero_talents("foo_DA") == "HT1"
-    assert profiles.lookup_hero_talents("bar_VF") == "HT2"
+    assert "hero_talents=" not in out
 
 
 def test_replace_gear_and_placeholders():
@@ -394,26 +380,22 @@ def test_build_profiles_skips_when_all_weights_zero(tmp_path, monkeypatch):
 
 
 def test_replace_talents_no_talents_keyword():
-    # when data doesn't contain 'talents=', replace_talents should leave original (code uses data.replace but doesn't assign)
-    profiles.config = {"forceHeroTalents": False}
     data = "spec=shadow\nline=1"
-    out = profiles.replace_talents("tstring", data, "name_DA")
+    out = profiles.replace_talents("tstring", data)
     assert out == data
 
 
 def test_replace_talents_replaces_all_talent_lines():
-    profiles.config = {"forceHeroTalents": False}
     data = 'priest="base"\ntalents=old1\npriest="new"\ntalents=old2\n'
-    out = profiles.replace_talents("newtal", data, "name_DA")
+    out = profiles.replace_talents("newtal", data)
     assert out.count("talents=newtal") == 2
     assert "talents=old1" not in out
     assert "talents=old2" not in out
 
 
 def test_replace_talents_replaces_all_placeholders():
-    profiles.config = {"forceHeroTalents": False}
     data = 'priest="base"\ntalents=${talents}\npriest="new"\ntalents=${talents}\n'
-    out = profiles.replace_talents("newtal", data, "name_DA")
+    out = profiles.replace_talents("newtal", data)
     assert out.count("talents=newtal") == 2
     assert "${talents}" not in out
 
@@ -472,7 +454,6 @@ def test_build_profiles_with_talents(tmp_path, monkeypatch):
                 },
             }
         },
-        "forceHeroTalents": False,
         "gear": {"default": {}},
         "gems": {},
         "enchants": {},

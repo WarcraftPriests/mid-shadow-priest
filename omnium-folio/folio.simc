@@ -24,35 +24,35 @@ trinket2=${gear.trinket2}
 main_hand=${gear.main_hand},enchant=${enchants.main_hand}
 ${gear.off_hand}
 
-profileset."RoUF_RoL_RoCP_RoO"+=omnium_talents=136822:1/136817:1/136815:1/136814:1
-profileset."RoUF_RoL_RoCP_RoRE"+=omnium_talents=136822:1/136817:1/136815:1/136824:1
-profileset."RoUF_RoL_RoCP_RoE"+=omnium_talents=136822:1/136817:1/136815:1/136826:1
+profileset."RoUF_RoL_RoCP_RoO_RoEmp_RoCM"+=omnium_talents=136822:1/136817:1/136815:1/141201:1/141294:1/141198:1
+profileset."RoUF_RoL_RoCP_RoRE_RoEmp_RoCM"+=omnium_talents=136822:1/136817:1/136815:1/141200:1/141294:1/141198:1
+profileset."RoUF_RoL_RoCP_RoE_RoEmp_RoCM"+=omnium_talents=136822:1/136817:1/136815:1/141199:1/141294:1/141198:1
 
-profileset."RoUF_RoL_RoBH_RoO"+=omnium_talents=136822:1/136817:1/136821:1/136814:1
-profileset."RoUF_RoL_RoBH_RoRE"+=omnium_talents=136822:1/136817:1/136821:1/136824:1
-profileset."RoUF_RoL_RoBH_RoE"+=omnium_talents=136822:1/136817:1/136821:1/136826:1
+profileset."RoUF_RoL_RoBH_RoO_RoEmp_RoCM"+=omnium_talents=136822:1/136817:1/136821:1/141201:1/141294:1/141198:1
+profileset."RoUF_RoL_RoBH_RoRE_RoEmp_RoCM"+=omnium_talents=136822:1/136817:1/136821:1/141200:1/141294:1/141198:1
+profileset."RoUF_RoL_RoBH_RoE_RoEmp_RoCM"+=omnium_talents=136822:1/136817:1/136821:1/141199:1/141294:1/141198:1
 
-profileset."RoUF_RoL_RoMC_RoO"+=omnium_talents=136822:1/136817:1/136818:1/136814:1
-profileset."RoUF_RoL_RoMC_RoRE"+=omnium_talents=136822:1/136817:1/136818:1/136824:1
-profileset."RoUF_RoL_RoMC_RoE"+=omnium_talents=136822:1/136817:1/136818:1/136826:1
+profileset."RoUF_RoL_RoMC_RoO_RoEmp_RoCM"+=omnium_talents=136822:1/136817:1/136818:1/141201:1/141294:1/141198:1
+profileset."RoUF_RoL_RoMC_RoRE_RoEmp_RoCM"+=omnium_talents=136822:1/136817:1/136818:1/141200:1/141294:1/141198:1
+profileset."RoUF_RoL_RoMC_RoE_RoEmp_RoCM"+=omnium_talents=136822:1/136817:1/136818:1/141199:1/141294:1/141198:1
 
-profileset."RoUF_RoL_RoVW_RoO"+=omnium_talents=136822:1/136817:1/136820:1/136814:1
-profileset."RoUF_RoL_RoVW_RoRE"+=omnium_talents=136822:1/136817:1/136820:1/136824:1
-profileset."RoUF_RoL_RoVW_RoE"+=omnium_talents=136822:1/136817:1/136820:1/136826:1
+profileset."RoUF_RoL_RoVW_RoO_RoEmp_RoCM"+=omnium_talents=136822:1/136817:1/136820:1/141201:1/141294:1/141198:1
+profileset."RoUF_RoL_RoVW_RoRE_RoEmp_RoCM"+=omnium_talents=136822:1/136817:1/136820:1/141200:1/141294:1/141198:1
+profileset."RoUF_RoL_RoVW_RoE_RoEmp_RoCM"+=omnium_talents=136822:1/136817:1/136820:1/141199:1/141294:1/141198:1
 
-profileset."RoVTO_RoL_RoCP_RoO"+=omnium_talents=136825:1/136817:1/136815:1/136814:1
-profileset."RoVTO_RoL_RoCP_RoRE"+=omnium_talents=136825:1/136817:1/136815:1/136824:1
-profileset."RoVTO_RoL_RoCP_RoE"+=omnium_talents=136825:1/136817:1/136815:1/136826:1
+profileset."RoVTO_RoL_RoCP_RoO_RoEmp_RoCM"+=omnium_talents=136825:1/136817:1/136815:1/141201:1/141294:1/141198:1
+profileset."RoVTO_RoL_RoCP_RoRE_RoEmp_RoCM"+=omnium_talents=136825:1/136817:1/136815:1/141200:1/141294:1/141198:1
+profileset."RoVTO_RoL_RoCP_RoE_RoEmp_RoCM"+=omnium_talents=136825:1/136817:1/136815:1/141199:1/141294:1/141198:1
 
-profileset."RoVTO_RoL_RoBH_RoO"+=omnium_talents=136825:1/136817:1/136821:1/136814:1
-profileset."RoVTO_RoL_RoBH_RoRE"+=omnium_talents=136825:1/136817:1/136821:1/136824:1
-profileset."RoVTO_RoL_RoBH_RoE"+=omnium_talents=136825:1/136817:1/136821:1/136826:1
+profileset."RoVTO_RoL_RoBH_RoO_RoEmp_RoCM"+=omnium_talents=136825:1/136817:1/136821:1/141201:1/141294:1/141198:1
+profileset."RoVTO_RoL_RoBH_RoRE_RoEmp_RoCM"+=omnium_talents=136825:1/136817:1/136821:1/141200:1/141294:1/141198:1
+profileset."RoVTO_RoL_RoBH_RoE_RoEmp_RoCM"+=omnium_talents=136825:1/136817:1/136821:1/141199:1/141294:1/141198:1
 
-profileset."RoVTO_RoL_RoMC_RoO"+=omnium_talents=136825:1/136817:1/136818:1/136814:1
-profileset."RoVTO_RoL_RoMC_RoRE"+=omnium_talents=136825:1/136817:1/136818:1/136824:1
-profileset."RoVTO_RoL_RoMC_RoE"+=omnium_talents=136825:1/136817:1/136818:1/136826:1
+profileset."RoVTO_RoL_RoMC_RoO_RoEmp_RoCM"+=omnium_talents=136825:1/136817:1/136818:1/141201:1/141294:1/141198:1
+profileset."RoVTO_RoL_RoMC_RoRE_RoEmp_RoCM"+=omnium_talents=136825:1/136817:1/136818:1/141200:1/141294:1/141198:1
+profileset."RoVTO_RoL_RoMC_RoE_RoEmp_RoCM"+=omnium_talents=136825:1/136817:1/136818:1/141199:1/141294:1/141198:1
 
-profileset."RoVTO_RoL_RoVW_RoO"+=omnium_talents=136825:1/136817:1/136820:1/136814:1
-profileset."RoVTO_RoL_RoVW_RoRE"+=omnium_talents=136825:1/136817:1/136820:1/136824:1
-profileset."RoVTO_RoL_RoVW_RoE"+=omnium_talents=136825:1/136817:1/136820:1/136826:1
+profileset."RoVTO_RoL_RoVW_RoO_RoEmp_RoCM"+=omnium_talents=136825:1/136817:1/136820:1/141201:1/141294:1/141198:1
+profileset."RoVTO_RoL_RoVW_RoRE_RoEmp_RoCM"+=omnium_talents=136825:1/136817:1/136820:1/141200:1/141294:1/141198:1
+profileset."RoVTO_RoL_RoVW_RoE_RoEmp_RoCM"+=omnium_talents=136825:1/136817:1/136820:1/141199:1/141294:1/141198:1
 

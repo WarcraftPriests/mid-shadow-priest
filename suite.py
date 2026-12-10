@@ -2,6 +2,8 @@
 
 import argparse
 import csv
+import importlib
+import importlib.util
 import os
 import shutil
 import subprocess
@@ -76,9 +78,15 @@ def run_talent_suite(args, parser):
     """Run the staged search and confirmation without touching legacy suite state."""
     if args.dungeons or args.composite or args.trinkets or args.local or args.auto_download or args.exclude is not None:
         parser.error("--talents runs the complete Raidbots panel; --exclude, fight filters, --local and --auto_download are unsupported")
-    reference = args.reference_simc or os.environ.get("SIMC_PATH") or shutil.which("simc")
+    reference = args.reference_simc or os.environ.get("SIMC_PATH")
+    if not reference and importlib.util.find_spec("local_secrets") is not None:
+        local_secrets = importlib.import_module("local_secrets")
+        reference = getattr(local_secrets, "reference_simc", None)
+        if reference is not None and (not isinstance(reference, str) or not reference.strip()):
+            parser.error("local_secrets.reference_simc must be a nonempty executable path")
+    reference = reference or shutil.which("simc")
     if not reference:
-        parser.error("--talents requires --reference-simc PATH, SIMC_PATH, or simc on PATH")
+        parser.error("--talents requires --reference-simc PATH, SIMC_PATH, local_secrets.reference_simc, or simc on PATH")
     reference = Path(reference).resolve()
     if not reference.is_file():
         parser.error(f"Reference SimC not found: {reference}")
@@ -120,12 +128,22 @@ def run_talent_suite(args, parser):
                 flush=True,
             )
         print(
-            f"Review confirmed recommendations in {confirmation / 'recommended-builds.yml'}.\n"
-            f"Review charts in {confirmation / 'charts'}.\n"
-            f"Preview config changes: {sys.executable} talents/apply_builds.py --run-dir \"{run_dir}\" "
-            f"--confirmation \"{confirmation}\" --reference-simc \"{reference}\"",
+            f"Confirmed recommendations: {confirmation / 'recommended-builds.yml'}.\n"
+            f"Charts: {confirmation / 'charts'}.",
             flush=True,
         )
+        if args.talent_no_apply or args.talent_no_publish:
+            print(
+                f"Config update skipped. Preview changes: {sys.executable} talents/apply_builds.py "
+                f"--run-dir \"{run_dir}\" --confirmation \"{confirmation}\" "
+                f"--reference-simc \"{reference}\"",
+                flush=True,
+            )
+        else:
+            call_process([
+                sys.executable, "-u", "talents/apply_builds.py", "--run-dir", str(run_dir),
+                "--confirmation", str(confirmation), "--reference-simc", str(reference), "--apply",
+            ])
 
 
 def main():
@@ -175,17 +193,18 @@ def main():
     parser.add_argument("--reference-simc", help="SimC executable for staged talent metadata and class checks")
     parser.add_argument("--talent-run-dir", help="Talent run directory (reuse to resume)")
     parser.add_argument("--talent-plan", help="Plan talent jobs without submitting", action="store_true")
-    parser.add_argument("--talent-no-publish", help="Do not automatically publish confirmed talent charts", action="store_true")
+    parser.add_argument("--talent-no-publish", help="Do not publish charts or apply builds automatically", action="store_true")
+    parser.add_argument("--talent-no-apply", help="Do not automatically apply confirmed builds to config.yml", action="store_true")
     parser.add_argument("--talent-accept-code-changes", help="Resume after reviewing staged pipeline changes", action="store_true")
     args = parser.parse_args()
 
     if args.talents:
         run_talent_suite(args, parser)
         return
-    if args.reference_simc or args.talent_run_dir or args.talent_plan or args.talent_no_publish or args.talent_accept_code_changes:
+    if args.reference_simc or args.talent_run_dir or args.talent_plan or args.talent_no_publish or args.talent_no_apply or args.talent_accept_code_changes:
         parser.error("Talent-specific options require --talents")
     if args.exclude is None:
-        args.exclude = ["apl", "talents", "talents-top"]
+        args.exclude = ["apl"]
 
     if args.fresh or not os.path.exists(output_file):
         with open(output_file, "w", encoding="utf8") as file:

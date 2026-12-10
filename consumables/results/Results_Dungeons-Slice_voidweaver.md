@@ -1,15 +1,15 @@
 # Dungeons-Slice - voidweaver
 | Actor | DPS | Increase |
 |---|:---:|:---:|
-|Silvermoon_Parade|233865|1.32%|
-|Fel_Kissed_Filet|233842|1.31%|
-|Royal_Roast|233687|1.24%|
-|Arcano_Cutlets|233576|1.19%|
-|Loas_Gathering|233473|1.15%|
-|Champions_Bento|233212|1.03%|
-|Flora_Frenzy|233135|1.00%|
-|Void_Kissed_Fish_Rolls|233021|0.95%|
-|Blooming_Feast|232974|0.93%|
-|Warped_Wise_Wings|232908|0.90%|
-|Void_Touched_Augment_Rune|232199|0.59%|
-|Base|230827|0.00%|
+|Royal_Roast|256581|1.42%|
+|Silvermoon_Parade|256455|1.37%|
+|Fel_Kissed_Filet|256281|1.30%|
+|Champions_Bento|256075|1.22%|
+|Flora_Frenzy|255991|1.18%|
+|Loas_Gathering|255968|1.17%|
+|Blooming_Feast|255834|1.12%|
+|Arcano_Cutlets|255655|1.05%|
+|Void_Kissed_Fish_Rolls|255654|1.05%|
+|Warped_Wise_Wings|255646|1.05%|
+|Void_Touched_Augment_Rune|254469|0.58%|
+|Base|253000|0.00%|

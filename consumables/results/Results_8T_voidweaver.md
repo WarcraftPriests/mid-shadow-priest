@@ -1,15 +1,15 @@
 # 8T - voidweaver
 | Actor | DPS | Increase |
 |---|:---:|:---:|
-|Silvermoon_Parade|1156541|1.29%|
-|Royal_Roast|1156150|1.26%|
-|Arcano_Cutlets|1155486|1.20%|
-|Loas_Gathering|1154770|1.14%|
-|Champions_Bento|1154004|1.07%|
-|Blooming_Feast|1153896|1.06%|
-|Flora_Frenzy|1153776|1.05%|
-|Fel_Kissed_Filet|1152991|0.98%|
-|Void_Kissed_Fish_Rolls|1152648|0.95%|
-|Warped_Wise_Wings|1152405|0.93%|
-|Void_Touched_Augment_Rune|1148914|0.63%|
-|Base|1141760|0.00%|
+|Silvermoon_Parade|1142824|1.29%|
+|Loas_Gathering|1142224|1.24%|
+|Royal_Roast|1142162|1.23%|
+|Arcano_Cutlets|1141679|1.19%|
+|Flora_Frenzy|1141319|1.16%|
+|Blooming_Feast|1141290|1.15%|
+|Fel_Kissed_Filet|1141132|1.14%|
+|Champions_Bento|1140993|1.13%|
+|Warped_Wise_Wings|1138945|0.94%|
+|Void_Kissed_Fish_Rolls|1138942|0.94%|
+|Void_Touched_Augment_Rune|1134643|0.56%|
+|Base|1128287|0.00%|

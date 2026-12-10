@@ -247,6 +247,9 @@ def main():
         validate_output = None
     else:
         key = talent_stages.api_key()
+        report_revision = talent_data_check.revision_warnings(
+            talent_data_check.reference_revision(reference.resolve(), args.ptr)
+        )
 
         def run(profile, output, iterations):
             talent_stages.remote_sim(
@@ -259,7 +262,8 @@ def main():
                 int(config["raidbots"]["retryInterval"]),
             )
         def validate_output(output):
-            talent_stages.verify_remote_revision(run_dir, output, not args.strict_revision)
+            revision = talent_stages.verify_remote_revision(run_dir, output, not args.strict_revision)
+            report_revision(revision)
     finalists = talent_stages.run_stages(
         run_dir, catalog, stage_config, weights, base, settings, overrides, run,
         validate_output, reuse_dir,

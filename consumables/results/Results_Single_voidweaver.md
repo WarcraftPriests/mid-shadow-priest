@@ -1,15 +1,15 @@
 # Single - voidweaver
 | Actor | DPS | Increase |
 |---|:---:|:---:|
-|Royal_Roast|210210|1.41%|
-|Silvermoon_Parade|210197|1.40%|
-|Loas_Gathering|209833|1.23%|
-|Arcano_Cutlets|209677|1.15%|
-|Flora_Frenzy|209606|1.12%|
-|Champions_Bento|209599|1.11%|
-|Blooming_Feast|209539|1.09%|
-|Warped_Wise_Wings|209302|0.97%|
-|Fel_Kissed_Filet|209264|0.95%|
-|Void_Kissed_Fish_Rolls|209239|0.94%|
-|Void_Touched_Augment_Rune|208731|0.70%|
-|Base|207290|0.00%|
+|Loas_Gathering|238968|1.40%|
+|Silvermoon_Parade|238916|1.38%|
+|Royal_Roast|238908|1.37%|
+|Flora_Frenzy|238703|1.29%|
+|Blooming_Feast|238702|1.29%|
+|Champions_Bento|238643|1.26%|
+|Warped_Wise_Wings|238399|1.16%|
+|Fel_Kissed_Filet|238362|1.14%|
+|Arcano_Cutlets|238092|1.03%|
+|Void_Kissed_Fish_Rolls|238036|1.00%|
+|Void_Touched_Augment_Rune|237286|0.69%|
+|Base|235670|0.00%|
